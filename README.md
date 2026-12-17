@@ -9,6 +9,20 @@ ascii_tube.py <URL|file> [options]
 
 Install as a command (`ascii-tube`) with `pip install .` (or `pipx install .`).
 
+## Run without installing
+
+On Linux or macOS with ffmpeg installed, one line plays any link:
+
+```
+curl -fsSL https://raw.githubusercontent.com/allthemalware/ascii_tube/main/run.sh | sh -s -- "https://www.youtube.com/watch?v=..." --color truecolor
+```
+
+Everything after `--` goes straight to `ascii_tube.py`, so any of the options
+below work. The first run sets up numpy and yt-dlp in a private environment
+under `~/.cache/ascii_tube` (with `uv` if present, otherwise `python3 -m venv`).
+Later runs start right away and refresh yt-dlp about once a week. Delete that
+folder to remove it all.
+
 ## In the browser
 
 **Live: https://allthemalware.github.io/ascii_tube/**
